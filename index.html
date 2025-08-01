@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba de Funciones</title>
+</head>
+<body>
+    <h1>Probando la función...</h1>
+    <button onclick="testFunction()">Probar Función 'hello'</button>
+    <p id="result"></p>
+    <script>
+        async function testFunction() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = 'Llamando a la función...';
+            try {
+                const response = await fetch('/.netlify/functions/hello');
+                const data = await response.text();
+                if (response.ok) {
+                    resultEl.textContent = `Éxito: ${data}`;
+                    resultEl.style.color = 'green';
+                } else {
+                    throw new Error(data);
+                }
+            } catch (error) {
+                resultEl.textContent = `Error: No se pudo contactar la función. ${error.message}`;
+                resultEl.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
